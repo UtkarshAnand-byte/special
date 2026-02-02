@@ -1,0 +1,114 @@
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{
+  background:linear-gradient(135deg,#FFD1DC,#FFB6C1);
+  font-family:Arial,sans-serif;
+  text-align:center;
+  padding:30px;
+  overflow:hidden;
+  animation:fadeIn 2s ease-in;
+}
+h1{color:#D81B60;}
+#typeText{font-size:16px;color:#333;min-height:120px;}
+.button{
+  background-color:#D81B60;
+  color:#fff;
+  border:none;
+  padding:12px 24px;
+  border-radius:30px;
+  margin:15px;
+  font-size:16px;
+  cursor:pointer;
+  animation:pulse 1.5s infinite;
+}
+.no-btn{background-color:#999;position:absolute;}
+.heart{
+  position:absolute;
+  color:#ff4d6d;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+  opacity:0.7;
+}
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  animation:confettiFall 3s linear;
+}
+@keyframes floatUp{
+  0%{transform:translateY(100vh);opacity:0;}
+  50%{opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.08);}
+  100%{transform:scale(1);}
+}
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+@keyframes confettiFall{
+  to{transform:translateY(100vh) rotate(360deg);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<h1>Hi Shruti ❤️</h1>
+<div id="typeText"></div>
+
+<button class="button"
+onclick="celebrate(); window.location.href='mailto:starc7613@gmail.com?subject=Valentine%20Yes&body=Yes!%20I%20choose%20you%20forever%20❤️'">
+YES ❤️
+</button>
+
+<button class="button no-btn"
+onmouseover="this.style.left=Math.random()*80+'%';this.style.top=Math.random()*80+'%'">
+NO 😅
+</button>
+
+<script>
+const text =
+"Roses are red, violets are blue.\n" +
+"My heart beats faster, every time I see you.\n" +
+"Life is prettier, since you’ve been around.\n" +
+"Shruti, will you be my Valentine?";
+
+let i=0;
+function type(){
+  if(i<text.length){
+    document.getElementById('typeText').innerHTML +=
+      text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+    i++;
+    setTimeout(type,40);
+  }
+}
+type();
+
+function celebrate(){
+  for(let i=0;i<80;i++){
+    let c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'%';
+    c.style.background='hsl('+Math.random()*360+',100%,50%)';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+</script>
+
+<div class="heart" style="left:20%">❤️</div>
+<div class="heart" style="left:50%">❤️</div>
+<div class="heart" style="left:80%">❤️</div>
+
+</body>
+</html>
